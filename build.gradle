@@ -1,7 +1,7 @@
 buildscript {
     repositories {
         google()
-        jcenter()
+        mavenCentral()
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:8.7.3'
@@ -12,7 +12,7 @@ apply plugin: 'com.android.application'
 
 android {
     compileSdk 35
-    ndkVersion '25.1.8937393'
+    ndkVersion '30.0.16248370'
 
     namespace 'com.android.inputmethod.latin'
 
@@ -47,6 +47,7 @@ android {
     buildTypes {
         debug {
             minifyEnabled false
+            applicationIdSuffix ".jomokboard"
         }
         release {
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard.flags'
@@ -75,6 +76,13 @@ android {
     }
 
 
+    defaultConfig {
+        externalNativeBuild {
+            ndkBuild {
+                cppFlags "-Wno-error=vla-cxx-extension", "-Wno-vla-cxx-extension"
+            }
+        }
+    }
     externalNativeBuild {
         ndkBuild {
             path 'native/jni/AndroidNdk.mk'
@@ -93,7 +101,7 @@ repositories {
     maven { url "../../../prebuilts/fullsdk-linux/extras/android/m2repository" }
     mavenCentral()
     google()
-    jcenter()
+    mavenCentral()
 }
 
 dependencies {

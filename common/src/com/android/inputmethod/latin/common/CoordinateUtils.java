@@ -16,6 +16,8 @@
 
 package com.android.inputmethod.latin.common;
 
+import com.android.inputmethod.latin.RustCore;
+
 import javax.annotation.Nonnull;
 
 public final class CoordinateUtils {
@@ -52,13 +54,13 @@ public final class CoordinateUtils {
 
     @Nonnull
     public static int[] newCoordinateArray(final int arraySize) {
-        return new int[ELEMENT_SIZE * arraySize];
+        return new int[RustCore.safeCoordArrayLen(arraySize)];
     }
 
     @Nonnull
     public static int[] newCoordinateArray(final int arraySize,
             final int defaultX, final int defaultY) {
-        final int[] result = new int[ELEMENT_SIZE * arraySize];
+        final int[] result = new int[RustCore.safeCoordArrayLen(arraySize)];
         for (int i = 0; i < arraySize; ++i) {
             setXYInArray(result, i, defaultX, defaultY);
         }
@@ -66,11 +68,11 @@ public final class CoordinateUtils {
     }
 
     public static int xFromArray(@Nonnull final int[] coordsArray, final int index) {
-        return coordsArray[ELEMENT_SIZE * index + INDEX_X];
+        return coordsArray[RustCore.safeCoordXIndex(index)];
     }
 
     public static int yFromArray(@Nonnull final int[] coordsArray, final int index) {
-        return coordsArray[ELEMENT_SIZE * index + INDEX_Y];
+        return coordsArray[RustCore.safeCoordYIndex(index)];
     }
 
     @Nonnull
@@ -82,7 +84,7 @@ public final class CoordinateUtils {
 
     public static void setXYInArray(@Nonnull final int[] coordsArray, final int index,
             final int x, final int y) {
-        final int baseIndex = ELEMENT_SIZE * index;
+        final int baseIndex = RustCore.safeCoordBaseIndex(index);
         coordsArray[baseIndex + INDEX_X] = x;
         coordsArray[baseIndex + INDEX_Y] = y;
     }
